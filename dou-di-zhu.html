@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斗地主游戏</title>
+    <link rel="stylesheet" href="dou-di-zhu-style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>斗地主游戏</h1>
+            <div class="game-info">
+                <span id="game-status">等待开始游戏</span>
+                <button id="start-game">开始游戏</button>
+                <button id="debug-toggle" class="control-btn">调试面板</button>
+            </div>
+        </div>
+        
+        <div class="game-table">
+            <!-- 顶部玩家（电脑1） -->
+            <div class="player player-top" id="player-top">
+                <div class="player-info">
+                    <span class="player-name">电脑1</span>
+                    <span class="player-cards-count">剩余: <span id="top-cards-count">0</span>张</span>
+                </div>
+                <div class="player-cards" id="top-cards"></div>
+                <div class="player-status" id="top-status"></div>
+            </div>
+            
+            <!-- 左侧玩家（电脑2） -->
+            <div class="player player-left" id="player-left">
+                <div class="player-info">
+                    <span class="player-name">电脑2</span>
+                    <span class="player-cards-count">剩余: <span id="left-cards-count">0</span>张</span>
+                </div>
+                <div class="player-cards" id="left-cards"></div>
+                <div class="player-status" id="left-status"></div>
+            </div>
+            
+            <!-- 右侧玩家（电脑3） -->
+            <div class="player player-right" id="player-right">
+                <div class="player-info">
+                    <span class="player-name">电脑3</span>
+                    <span class="player-cards-count">剩余: <span id="right-cards-count">0</span>张</span>
+                </div>
+                <div class="player-cards" id="right-cards"></div>
+                <div class="player-status" id="right-status"></div>
+            </div>
+            
+            <!-- 中间出牌区域 -->
+            <div class="play-area">
+                <div class="landlord-cards" id="landlord-cards">
+                    <h3>地主牌</h3>
+                    <div class="cards-container" id="landlord-cards-container"></div>
+                </div>
+                
+                <div class="played-cards">
+                    <div class="top-played-cards" id="top-played-cards"></div>
+                    <div class="left-played-cards" id="left-played-cards"></div>
+                    <div class="right-played-cards" id="right-played-cards"></div>
+                    <div class="bottom-played-cards" id="bottom-played-cards"></div>
+                </div>
+                
+                <div class="game-controls" id="game-controls">
+                    <button id="call-landlord" class="control-btn">叫地主</button>
+                    <button id="pass-landlord" class="control-btn">不叫</button>
+                    <button id="play-cards" class="control-btn">出牌</button>
+                    <button id="pass-turn" class="control-btn">不出</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部玩家（用户） -->
+        <div class="player player-bottom" id="player-bottom">
+            <div class="player-info">
+                <span class="player-name">你</span>
+                <span class="player-cards-count">剩余: <span id="bottom-cards-count">0</span>张</span>
+                <span class="player-role" id="bottom-role"></span>
+            </div>
+            <div class="player-cards" id="bottom-cards"></div>
+            <div class="player-status" id="bottom-status"></div>
+        </div>
+    </div>
+
+    <!-- 调试面板 -->
+    <div id="debug-panel" class="debug-panel" style="display: none;">
+        <h3>调试信息</h3>
+        <div id="debug-content"></div>
+        <button id="debug-clear">清除日志</button>
+    </div>
+
+    <script src="dou-di-zhu-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+/* ================================
+   打地鼠游戏样式表
+   设计风格：现代简约 + 可爱卡通
+   ================================ */
+
+/* ===== 基础重置和全局样式 ===== */
+* {
+    margin: 0;           /* 清除所有元素的外边距 */
+    padding: 0;          /* 清除所有元素的内边距 */
+    box-sizing: border-box; /* 使用标准盒模型计算方式 */
+}
+
+/* ===== 页面主体样式 ===== */
+body {
+    font-family: 'Arial', sans-serif; /* 使用Arial字体族 */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* 紫蓝渐变背景 */
+    display: flex;                              /* 使用Flexbox布局 */
+    justify-content: center;                   /* 水平居中对齐 */
+    align-items: center;                     /* 垂直居中对齐 */
+    min-height: 100vh;                        /* 最小高度为视口高度 */
+    padding: 20px;                           /* 页面内边距 */
+}
+
+/* ===== 游戏容器样式 ===== */
+.game-container {
+    background: rgba(255, 255, 255, 0.95); /* 半透明白色背景 */
+    border-radius: 20px;                    /* 圆角边框 */
+    padding: 30px;                          /* 容器内边距 */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); /* 柔和阴影效果 */
+    text-align: center;                     /* 文本居中对齐 */
+    max-width: 600px;                       /* 最大宽度限制 */
+    width: 100%;                           /* 自适应宽度 */
+}
+
+/* ===== 游戏标题样式 ===== */
+.game-header h1 {
+    color: #333;                            /* 深灰色文字 */
+    margin-bottom: 20px;                    /* 底部外边距 */
+    font-size: 2.5em;                      /* 字体大小 */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* 文字阴影效果 */
+}
+
+/* ===== 游戏信息面板样式 ===== */
+.game-info {
+    display: flex;                          /* Flexbox布局 */
+    justify-content: space-between;        /* 两端对齐 */
+    align-items: center;                   /* 垂直居中对齐 */
+    margin-bottom: 30px;                    /* 底部外边距 */
+    flex-wrap: wrap;                        /* 允许换行 */
+    gap: 10px;                             /* 元素间距 */
+}
+
+/* ===== 得分和时间显示样式 ===== */
+.score, .time {
+    font-size: 1.2em;                      /* 字体大小 */
+    font-weight: bold;                     /* 粗体字重 */
+    color: #555;                           /* 深灰色文字 */
+    background: #f0f0f0;                   /* 浅灰色背景 */
+    padding: 10px 15px;                    /* 内边距 */
+    border-radius: 10px;                    /* 圆角边框 */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* 轻微阴影 */
+}
+
+/* ===== 得分和时间数值样式 ===== */
+.score span, .time span {
+    color: #e74c3c;                        /* 红色数值 */
+    font-size: 1.1em;                      /* 稍大的字体 */
+}
+
+/* ===== 开始按钮样式 ===== */
+#startBtn {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24); /* 橙红渐变背景 */
+    color: white;                          /* 白色文字 */
+    border: none;                          /* 无边框 */
+    padding: 12px 25px;                    /* 内边距 */
+    border-radius: 25px;                   /* 圆角按钮 */
+    font-size: 1.1em;                      /* 字体大小 */
+    font-weight: bold;                     /* 粗体字重 */
+    cursor: pointer;                       /* 鼠标手型指针 */
+    transition: all 0.3s ease;           /* 平滑过渡效果 */
+    box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3); /* 橙色阴影 */
+}
+
+/* ===== 开始按钮悬停效果 ===== */
+#startBtn:hover {
+    transform: translateY(-2px);           /* 向上移动 */
+    box-shadow: 0 6px 20px rgba(238, 90, 36, 0.4); /* 增强阴影 */
+}
+
+/* ===== 开始按钮点击效果 ===== */
+#startBtn:active {
+    transform: translateY(0);              /* 回到原位 */
+}
+
+/* ===== 游戏板布局 ===== */
+.game-board {
+    display: grid;                         /* 使用Grid布局 */
+    grid-template-columns: repeat(3, 1fr); /* 3列等宽布局 */
+    gap: 15px;                             /* 网格间距 */
+    margin-top: 20px;                      /* 顶部外边距 */
+}
+
+/* ===== 地鼠洞样式 ===== */
+.hole {
+    width: 150px;                          /* 洞的宽度 */
+    height: 150px;                         /* 洞的高度 */
+    position: relative;                     /* 相对定位 */
+    overflow: hidden;                      /* 隐藏溢出内容 */
+    cursor: pointer;                       /* 鼠标手型指针 */
+    margin: 0 auto;                        /* 水平居中 */
+}
+
+/* ===== 地鼠洞的伪元素（洞口） ===== */
+.hole::before {
+    content: '';                           /* 伪元素内容 */
+    position: absolute;                     /* 绝对定位 */
+    bottom: 0;                            /* 底部对齐 */
+    left: 0;                              /* 左侧对齐 */
+    right: 0;                             /* 右侧对齐 */
+    height: 80px;                         /* 洞口高度 */
+    background: radial-gradient(ellipse at center, #8B4513 0%, #654321 70%, #4a2c17 100%); /* 棕色径向渐变 */
+    border-radius: 50% 50% 0 0;           /* 椭圆形上半部分 */
+    border: 3px solid #5d3a1a;            /* 深棕色边框 */
+    box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.3); /* 内阴影效果 */
+}
+
+/* ===== 地鼠样式 ===== */
+.mole {
+    width: 80px;                           /* 地鼠宽度 */
+    height: 80px;                          /* 地鼠高度 */
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 50%, #8B4513 100%); /* 棕色渐变 */
+    border-radius: 50% 50% 40% 40%;         /* 不规则圆形 */
+    position: absolute;                     /* 绝对定位 */
+    bottom: -80px;                        /* 初始位置在洞外 */
+    left: 50%;                            /* 水平居中 */
+    transform: translateX(-50%);          /* 向左偏移50%实现居中 */
+    transition: bottom 0.3s ease;         /* 移动动画效果 */
+    cursor: pointer;                       /* 鼠标手型指针 */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); /* 阴影效果 */
+}
+
+/* ===== 地鼠眼睛样式 ===== */
+.mole::before {
+    content: '';                           /* 伪元素内容 */
+    position: absolute;                     /* 绝对定位 */
+    top: 20px;                            /* 距离顶部20px */
+    left: 15px;                           /* 距离左侧15px */
+    width: 8px;                            /* 眼睛宽度 */
+    height: 8px;                           /* 眼睛高度 */
+    background: #000;                      /* 黑色眼睛 */
+    border-radius: 50%;                     /* 圆形眼睛 */
+    box-shadow: 35px 0 0 #000;            /* 右眼使用阴影创建 */
+}
+
+/* ===== 地鼠鼻子样式 ===== */
+.mole::after {
+    content: '';                           /* 伪元素内容 */
+    position: absolute;                     /* 绝对定位 */
+    top: 35px;                            /* 距离顶部35px */
+    left: 50%;                            /* 水平居中 */
+    transform: translateX(-50%);          /* 向左偏移50%实现居中 */
+    width: 15px;                           /* 鼻子宽度 */
+    height: 10px;                          /* 鼻子高度 */
+    background: #000;                      /* 黑色鼻子 */
+    border-radius: 50%;                     /* 椭圆形鼻子 */
+}
+
+/* ===== 地鼠显示状态 ===== */
+.mole.show {
+    bottom: 20px;                         /* 从洞中弹出 */
+}
+
+/* ===== 地鼠被击中状态 ===== */
+.mole.hit {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%); /* 红色渐变表示受伤 */
+    animation: hit 0.3s ease;               /* 击中动画 */
+}
+
+/* ===== 地鼠击中动画 ===== */
+@keyframes hit {
+    0% { transform: translateX(-50%) scale(1); }     /* 初始状态 */
+    50% { transform: translateX(-50%) scale(1.2); }   /* 放大1.2倍 */
+    100% { transform: translateX(-50%) scale(1); }     /* 恢复原始大小 */
+}
+
+/* ===== 响应式设计 - 平板设备 ===== */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 20px;                      /* 减少内边距 */
+    }
+    
+    .game-header h1 {
+        font-size: 2em;                     /* 减小标题字体 */
+    }
+    
+    .game-info {
+        justify-content: center;          /* 居中对齐 */
+        text-align: center;                /* 文本居中 */
+    }
+    
+    .hole {
+        width: 100px;                       /* 减小洞的尺寸 */
+        height: 100px;
+    }
+    
+    .mole {
+        width: 60px;                        /* 减小地鼠尺寸 */
+        height: 60px;
+        bottom: -60px;                     /* 调整初始位置 */
+    }
+    
+    .mole.show {
+        bottom: 15px;                     /* 调整显示位置 */
+    }
+    
+    .hole::before {
+        height: 60px;                      /* 调整洞口高度 */
+    }
+}
+
+/* ===== 响应式设计 - 手机设备 ===== */
+@media (max-width: 480px) {
+    .game-board {
+        gap: 10px;                         /* 减小网格间距 */
+    }
+    
+    .hole {
+        width: 80px;                        /* 进一步减小洞的尺寸 */
+        height: 80px;
+    }
+    
+    .mole {
+        width: 50px;                        /* 进一步减小地鼠尺寸 */
+        height: 50px;
+        bottom: -50px;                     /* 调整初始位置 */
+    }
+    
+    .mole.show {
+        bottom: 10px;                     /* 调整显示位置 */
+    }
+    
+    .hole::before {
+        height: 50px;                      /* 调整洞口高度 */
+    }
+}
+
+/* ================================
+   样式文件结束
+   总计：220行CSS代码
+   ================================ */

@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧书库管理系统</title>
+    <link rel="stylesheet" href="library-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-book"></i>
+                <span>智慧书库</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>仪表盘</span>
+                </a>
+                <a href="#" class="nav-item" data-section="books">
+                    <i class="fas fa-book"></i>
+                    <span>图书管理</span>
+                </a>
+                <a href="#" class="nav-item" data-section="borrowing">
+                    <i class="fas fa-hand-holding"></i>
+                    <span>借阅管理</span>
+                </a>
+                <a href="#" class="nav-item" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>读者管理</span>
+                </a>
+                <a href="#" class="nav-item" data-section="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>统计报表</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>系统设置</span>
+                </a>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <img src="https://picsum.photos/seed/user1/40/40.jpg" alt="用户头像">
+                    <span class="username">管理员</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>快速操作</h3>
+                <div class="quick-actions">
+                    <button class="quick-btn" id="addBookBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>添加图书</span>
+                    </button>
+                    <button class="quick-btn" id="borrowBookBtn">
+                        <i class="fas fa-hand-holding"></i>
+                        <span>借阅图书</span>
+                    </button>
+                    <button class="quick-btn" id="returnBookBtn">
+                        <i class="fas fa-undo"></i>
+                        <span>归还图书</span>
+                    </button>
+                    <button class="quick-btn" id="importBtn">
+                        <i class="fas fa-file-import"></i>
+                        <span>导入数据</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>统计信息</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon books">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalBooks">1,234</div>
+                            <div class="stat-label">图书总数</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon borrowed">
+                            <i class="fas fa-hand-holding"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="borrowedBooks">156</div>
+                            <div class="stat-label">已借出</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon users">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalUsers">89</div>
+                            <div class="stat-label">读者总数</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon overdue">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="overdueBooks">12</div>
+                            <div class="stat-label">逾期未还</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>最近活动</h3>
+                <div class="recent-activities">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">新增图书《JavaScript权威指南》</div>
+                            <div class="activity-time">5分钟前</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-hand-holding"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">张三借阅《Vue.js实战》</div>
+                            <div class="activity-time">15分钟前</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-undo"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">李四归还《Python编程》</div>
+                            <div class="activity-time">1小时前</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 仪表盘 -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h2>仪表盘</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            导出报表
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-sync-alt"></i>
+                            刷新
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>借阅趋势</h3>
+                        <div class="chart-container">
+                            <canvas id="borrowingChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>热门图书</h3>
+                        <div class="popular-books">
+                            <div class="book-item">
+                                <img src="https://picsum.photos/seed/book1/60/80.jpg" alt="图书封面">
+                                <div class="book-info">
+                                    <div class="book-title">JavaScript高级程序设计</div>
+                                    <div class="book-author">Nicholas C.Zakas</div>
+                                    <div class="book-stats">
+                                        <span class="borrow-count">借阅23次</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-item">
+                                <img src="https://picsum.photos/seed/book2/60/80.jpg" alt="图书封面">
+                                <div class="book-info">
+                                    <div class="book-title">Vue.js设计与实现</div>
+                                    <div class="book-author">霍春阳</div>
+                                    <div class="book-stats">
+                                        <span class="borrow-count">借阅18次</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-item">
+                                <img src="https://picsum.photos/seed/book3/60/80.jpg" alt="图书封面">
+                                <div class="book-info">
+                                    <div class="book-title">Python编程从入门到实践</div>
+                                    <div class="book-author">Eric Matthes</div>
+                                    <div class="book-stats">
+                                        <span class="borrow-count">借阅15次</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>分类统计</h3>
+                        <div class="category-stats">
+                            <div class="category-item">
+                                <div class="category-info">
+                                    <span class="category-name">计算机科学</span>
+                                    <span class="category-count">456本</span>
+                                </div>
+                                <div class="category-bar">
+                                    <div class="category-progress" style="width: 37%"></div>
+                                </div>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-info">
+                                    <span class="category-name">文学艺术</span>
+                                    <span class="category-count">324本</span>
+                                </div>
+                                <div class="category-bar">
+                                    <div class="category-progress" style="width: 26%"></div>
+                                </div>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-info">
+                                    <span class="category-name">经济管理</span>
+                                    <span class="category-count">198本</span>
+                                </div>
+                                <div class="category-bar">
+                                    <div class="category-progress" style="width: 16%"></div>
+                                </div>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-info">
+                                    <span class="category-name">科学技术</span>
+                                    <span class="category-count">156本</span>
+                                </div>
+                                <div class="category-bar">
+                                    <div class="category-progress" style="width: 13%"></div>
+                                </div>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-info">
+                                    <span class="category-name">其他</span>
+                                    <span class="category-count">100本</span>
+                                </div>
+                                <div class="category-bar">
+                                    <div class="category-progress" style="width: 8%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 图书管理 -->
+            <section id="books" class="content-section">
+                <div class="section-header">
+                    <h2>图书管理</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="addNewBook">
+                            <i class="fas fa-plus"></i>
+                            添加图书
+                        </button>
+                        <button class="btn btn-secondary" id="importBooks">
+                            <i class="fas fa-file-import"></i>
+                            批量导入
+                        </button>
+                        <button class="btn btn-secondary" id="exportBooks">
+                            <i class="fas fa-file-export"></i>
+                            导出数据
+                        </button>
+                    </div>
+                </div>
+
+                <div class="books-controls">
+                    <div class="search-filters">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="搜索图书名称、作者、ISBN..." id="bookSearch">
+                        </div>
+                        <div class="filter-group">
+                            <select id="categoryFilter">
+                                <option value="">全部分类</option>
+                                <option value="computer">计算机科学</option>
+                                <option value="literature">文学艺术</option>
+                                <option value="economics">经济管理</option>
+                                <option value="science">科学技术</option>
+                                <option value="other">其他</option>
+                            </select>
+                            <select id="statusFilter">
+                                <option value="">全部状态</option>
+                                <option value="available">可借阅</option>
+                                <option value="borrowed">已借出</option>
+                                <option value="reserved">已预约</option>
+                            </select>
+                            <select id="sortBy">
+                                <option value="title">按书名排序</option>
+                                <option value="author">按作者排序</option>
+                                <option value="date">按添加时间排序</option>
+                                <option value="popularity">按热度排序</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="books-table-container">
+                    <table class="books-table">
+                        <thead>
+                            <tr>
+                                <th>封面</th>
+                                <th>书名</th>
+                                <th>作者</th>
+                                <th>ISBN</th>
+                                <th>分类</th>
+                                <th>状态</th>
+                                <th>借阅次数</th>
+                                <th>添加时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksTableBody">
+                            <!-- 动态生成的图书数据 -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <div class="pagination-info">
+                        显示 1-10 条，共 1234 条记录
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <span class="pagination-dots">...</span>
+                        <button class="pagination-btn">124</button>
+                        <button class="pagination-btn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 借阅管理 -->
+            <section id="borrowing" class="content-section">
+                <div class="section-header">
+                    <h2>借阅管理</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            新建借阅
+                        </button>
+                    </div>
+                </div>
+
+                <div class="borrowing-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="current">当前借阅</button>
+                        <button class="tab-btn" data-tab="history">历史记录</button>
+                        <button class="tab-btn" data-tab="overdue">逾期图书</button>
+                        <button class="tab-btn" data-tab="reserved">预约图书</button>
+                    </div>
+
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="current-borrowing">
+                            <div class="borrowing-filters">
+                                <div class="search-box">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="搜索读者姓名或图书名称...">
+                                </div>
+                                <div class="date-filters">
+                                    <input type="date" placeholder="借阅开始日期">
+                                    <input type="date" placeholder="借阅结束日期">
+                                </div>
+                            </div>
+
+                            <div class="borrowing-table-container">
+                                <table class="borrowing-table">
+                                    <thead>
+                                        <tr>
+                                            <th>读者</th>
+                                            <th>图书</th>
+                                            <th>借阅日期</th>
+                                            <th>应还日期</th>
+                                            <th>剩余天数</th>
+                                            <th>续借次数</th>
+                                            <th>状态</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="user-cell">
+                                                    <img src="https://picsum.photos/seed/user2/32/32.jpg" alt="用户头像">
+                                                    <span>张三</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="book-cell">
+                                                    <img src="https://picsum.photos/seed/book4/40/50.jpg" alt="图书封面">
+                                                    <div class="book-details">
+                                                        <div class="book-title">JavaScript高级程序设计</div>
+                                                        <div class="book-author">Nicholas C.Zakas</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>2024-01-15</td>
+                                            <td>2024-02-15</td>
+                                            <td><span class="days-remaining warning">5天</span></td>
+                                            <td>0</td>
+                                            <td><span class="status-badge active">借阅中</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon" title="续借">
+                                                        <i class="fas fa-redo"></i>
+                                                    </button>
+                                                    <button class="btn-icon" title="归还">
+                                                        <i class="fas fa-undo"></i>
+                                                    </button>
+                                                    <button class="btn-icon" title="详情">
+                                                        <i class="fas fa-info-circle"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane" id="history-borrowing">
+                            <p>历史借阅记录内容...</p>
+                        </div>
+
+                        <div class="tab-pane" id="overdue-borrowing">
+                            <p>逾期图书内容...</p>
+                        </div>
+
+                        <div class="tab-pane" id="reserved-borrowing">
+                            <p>预约图书内容...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 读者管理 -->
+            <section id="users" class="content-section">
+                <div class="section-header">
+                    <h2>读者管理</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i>
+                            添加读者
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-file-import"></i>
+                            批量导入
+                        </button>
+                    </div>
+                </div>
+
+                <div class="users-grid">
+                    <!-- 动态生成的读者卡片 -->
+                </div>
+            </section>
+
+            <!-- 统计报表 -->
+            <section id="reports" class="content-section">
+                <div class="section-header">
+                    <h2>统计报表</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            生成报表
+                        </button>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>借阅统计</h3>
+                        <div class="report-chart">
+                            <canvas id="borrowingStatsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <h3>读者活跃度</h3>
+                        <div class="report-chart">
+                            <canvas id="userActivityChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <h3>图书流通率</h3>
+                        <div class="report-chart">
+                            <canvas id="circulationChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <h3>分类占比</h3>
+                        <div class="report-chart">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 系统设置 -->
+            <section id="settings" class="content-section">
+                <div class="section-header">
+                    <h2>系统设置</h2>
+                </div>
+
+                <div class="settings-container">
+                    <div class="settings-tabs">
+                        <div class="settings-tab active" data-settings-tab="general">基本设置</div>
+                        <div class="settings-tab" data-settings-tab="borrowing">借阅规则</div>
+                        <div class="settings-tab" data-settings-tab="notifications">通知设置</div>
+                        <div class="settings-tab" data-settings-tab="backup">数据备份</div>
+                    </div>
+
+                    <div class="settings-content">
+                        <div class="settings-panel active" id="general-settings">
+                            <h3>基本设置</h3>
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label>图书馆名称</label>
+                                    <input type="text" value="智慧书库">
+                                </div>
+                                <div class="form-group">
+                                    <label>图书馆地址</label>
+                                    <input type="text" value="北京市朝阳区科技园区">
+                                </div>
+                                <div class="form-group">
+                                    <label>联系电话</label>
+                                    <input type="text" value="010-12345678">
+                                </div>
+                                <div class="form-group">
+                                    <label>开放时间</label>
+                                    <div class="time-inputs">
+                                        <input type="time" value="08:00">
+                                        <span>至</span>
+                                        <input type="time" value="22:00">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary">保存设置</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-panel" id="borrowing-settings">
+                            <h3>借阅规则</h3>
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label>最大借阅数量</label>
+                                    <input type="number" value="10">
+                                </div>
+                                <div class="form-group">
+                                    <label>借阅期限（天）</label>
+                                    <input type="number" value="30">
+                                </div>
+                                <div class="form-group">
+                                    <label>最大续借次数</label>
+                                    <input type="number" value="2">
+                                </div>
+                                <div class="form-group">
+                                    <label>逾期费用（元/天）</label>
+                                    <input type="number" value="0.5" step="0.1">
+                                </div>
+                                <button class="btn btn-primary">保存设置</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-panel" id="notifications-settings">
+                            <h3>通知设置</h3>
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" checked>
+                                        借阅成功通知
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" checked>
+                                        到期提醒通知
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" checked>
+                                        逾期通知
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>提醒提前天数</label>
+                                    <input type="number" value="3">
+                                </div>
+                                <button class="btn btn-primary">保存设置</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-panel" id="backup-settings">
+                            <h3>数据备份</h3>
+                            <div class="backup-section">
+                                <div class="backup-info">
+                                    <h4>自动备份</h4>
+                                    <p>上次备份时间：2024-01-20 10:30:00</p>
+                                    <p>备份文件大小：2.3 MB</p>
+                                </div>
+                                <div class="backup-actions">
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-download"></i>
+                                        立即备份
+                                    </button>
+                                    <button class="btn btn-secondary">
+                                        <i class="fas fa-upload"></i>
+                                        恢复备份
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="backup-history">
+                                <h4>备份历史</h4>
+                                <div class="backup-list">
+                                    <div class="backup-item">
+                                        <div class="backup-info">
+                                            <div class="backup-name">library_backup_20240120.sql</div>
+                                            <div class="backup-time">2024-01-20 10:30:00</div>
+                                        </div>
+                                        <button class="btn btn-secondary">下载</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 模态框 - 添加图书 -->
+    <div id="addBookModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加新图书</h3>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addBookForm">
+                    <div class="form-group">
+                        <label>书名 *</label>
+                        <input type="text" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>作者 *</label>
+                        <input type="text" name="author" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ISBN</label>
+                        <input type="text" name="isbn">
+                    </div>
+                    <div class="form-group">
+                        <label>出版社</label>
+                        <input type="text" name="publisher">
+                    </div>
+                    <div class="form-group">
+                        <label>出版日期</label>
+                        <input type="date" name="publishDate">
+                    </div>
+                    <div class="form-group">
+                        <label>分类</label>
+                        <select name="category">
+                            <option value="computer">计算机科学</option>
+                            <option value="literature">文学艺术</option>
+                            <option value="economics">经济管理</option>
+                            <option value="science">科学技术</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>页数</label>
+                        <input type="number" name="pages">
+                    </div>
+                    <div class="form-group">
+                        <label>简介</label>
+                        <textarea name="description" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>封面图片</label>
+                        <input type="file" name="cover" accept="image/*">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary modal-cancel">取消</button>
+                        <button type="submit" class="btn btn-primary">添加图书</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="library-system.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

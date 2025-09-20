@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D汽车驾驶模拟游戏</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: #000;
+        }
+
+        #gameCanvas {
+            display: block;
+        }
+
+        #gameUI {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .hud {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+
+        #speedometer {
+            top: 20px;
+            right: 20px;
+            min-width: 150px;
+        }
+
+        #controls {
+            bottom: 20px;
+            left: 20px;
+        }
+
+        #instructions {
+            top: 20px;
+            left: 20px;
+            max-width: 300px;
+        }
+
+        .control-key {
+            display: inline-block;
+            background: #333;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin: 0 2px;
+            font-weight: bold;
+        }
+
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid white;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .minimap {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            height: 200px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #333;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="gameUI">
+        <div id="loading">
+            <div class="loading-spinner"></div>
+            <div>加载游戏中...</div>
+        </div>
+
+        <div id="speedometer" class="hud" style="display: none;">
+            <div>速度: <span id="speed">0</span> km/h</div>
+            <div>档位: <span id="gear">P</span></div>
+            <div>RPM: <span id="rpm">0</span></div>
+        </div>
+
+        <div id="instructions" class="hud" style="display: none;">
+            <h3>游戏控制</h3>
+            <div><span class="control-key">W/↑</span> 加速</div>
+            <div><span class="control-key">S/↓</span> 刹车/倒车</div>
+            <div><span class="control-key">A/←</span> 左转</div>
+            <div><span class="control-key">D/→</span> 右转</div>
+            <div><span class="control-key">Space</span> 手刹</div>
+            <div><span class="control-key">C</span> 切换视角</div>
+        </div>
+
+        <div id="controls" class="hud" style="display: none;">
+            <div>按 <span class="control-key">Enter</span> 开始游戏</div>
+        </div>
+
+        <canvas id="minimap" class="minimap" style="display: none;"></canvas>
+    </div>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- 游戏主逻辑 -->
+    <script src="car-driving-game.js"></script>
+</body>
+</html>
