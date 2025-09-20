@@ -209,6 +209,12 @@ class DouDiZhuGame {
         this.lastPlayedBy = null;
         this.passCount = 0;
         
+        // 重置记牌器
+        this.resetPlayedCardsTracker();
+        
+        // 开始游戏计时
+        this.startGameTimer();
+        
         // 创建一副牌
         const deck = this.createDeck();
         
@@ -1722,6 +1728,110 @@ class DouDiZhuGame {
     // 更新游戏状态显示
     updateGameStatus(status) {
         document.getElementById('game-status').textContent = status;
+    }
+    
+    // 开始游戏计时器
+    startGameTimer() {
+        this.gameStats.currentGameTime = 0;
+        this.gameStats.gameTimer = setInterval(() => {
+            this.gameStats.currentGameTime++;
+            this.updateGameTimer();
+        }, 1000);
+    }
+    
+    // 停止游戏计时器
+    stopGameTimer() {
+        if (this.gameStats.gameTimer) {
+            clearInterval(this.gameStats.gameTimer);
+            this.gameStats.gameTimer = null;
+        }
+    }
+    
+    // 更新游戏计时器显示
+    updateGameTimer() {
+        const timerElement = document.getElementById('game-timer');
+        if (timerElement) {
+            const minutes = Math.floor(this.gameStats.currentGameTime / 60);
+            const seconds = this.gameStats.currentGameTime % 60;
+            timerElement.textContent = `时间: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+    }
+    
+    // 重置记牌器
+    resetPlayedCardsTracker() {
+        this.playedCardsTracker.allPlayedCards = [];
+        this.playedCardsTracker.remainingCards = {};
+        
+        // 初始化剩余牌数统计
+        const suits = ['♠', '♥', '♣', '♦'];
+        const values = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A', '2'];
+        
+        // 普通牌
+        suits.forEach(suit => {
+            values.forEach(value => {
+                const cardKey = value + suit;
+                this.playedCardsTracker.remainingCards[cardKey] = 1;
+            });
+        });
+        
+        // 大小王
+        this.playedCardsTracker.remainingCards['小王'] = 1;
+        this.playedCardsTracker.remainingCards['大王'] = 1;
+        
+        this.updatePlayedCardsDisplay();
+    }
+    
+    // 记录出牌
+    recordPlayedCards(cards) {
+        cards.forEach(card => {
+            this.playedCardsTracker.allPlayedCards.push(card);
+            const cardKey = card.display;
+            if (this.playedCardsTracker.remainingCards[cardKey]) {
+                this.playedCardsTracker.remainingCards[cardKey]--;
+                if (this.playedCardsTracker.remainingCards[cardKey] === 0) {
+                    delete this.playedCardsTracker.remainingCards[cardKey];
+                }
+            }
+        });
+        
+        this.updatePlayedCardsDisplay();
+    }
+    
+    // 更新记牌器显示
+    updatePlayedCardsDisplay() {
+        const remainingCount = Object.keys(this.playedCardsTracker.remainingCards).length;
+        const remainingElement = document.getElementById('remaining-cards');
+        if (remainingElement) {
+            remainingElement.textContent = `剩余牌数: ${remainingCount}`;
+        }
+        
+        // 更新详细剩余牌数（如果调试面板开启）
+        if (this.debugEnabled) {
+            const debugContent = document.getElementById('debug-content');
+            if (debugContent) {
+                const remainingDiv = document.createElement('div');
+                remainingDiv.className = 'debug-log';
+                remainingDiv.innerHTML = `<strong>剩余牌数:</strong> ${JSON.stringify(this.playedCardsTracker.remainingCards, null, 2)}`;
+                debugContent.appendChild(remainingDiv);
+                debugContent.scrollTop = debugContent.scrollHeight;
+            }
+        }
+    }
+    
+    // 更新游戏统计显示
+    updateGameStatsDisplay() {
+        const statsElement = document.getElementById('game-stats');
+        if (statsElement) {
+            const winRate = this.gameStats.totalGames > 0 ?
+                Math.round((this.gameStats.landlordWins / this.gameStats.totalGames) * 100) : 0;
+            
+            statsElement.innerHTML = `
+                游戏统计: ${this.gameStats.totalGames}局 |
+                地主胜: ${this.gameStats.landlordWins} |
+                农民胜: ${this.gameStats.farmerWins} |
+                地主胜率: ${winRate}%
+            `;
+        }
     }
 }
 

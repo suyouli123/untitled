@@ -41,6 +41,22 @@ body {
     display: flex;
     align-items: center;
     gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#game-timer, #remaining-cards, #game-stats {
+    font-size: 14px;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+#game-stats {
+    font-size: 12px;
+    max-width: 300px;
 }
 
 #game-status {
